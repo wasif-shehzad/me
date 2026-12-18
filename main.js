@@ -51,7 +51,6 @@
         .finally(function () { btn.disabled = false; });
     });
   }
-  wire(document.getElementById('audit-form'), 'Thanks! Your application is in. I will reply within two working days.');
   wire(document.getElementById('join-form'), 'You are on the list. I will email you when the community opens.');
 })();
 

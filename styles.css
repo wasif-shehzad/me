@@ -141,6 +141,12 @@ p { margin: 0; }
 .form__status.ok { color: #157347; }
 .form__status.err { color: #B42318; }
 
+/* booking */
+.book { background: var(--paper-2); border: 1px solid var(--paper-line); border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(14, 21, 36, .45); }
+.calendly-inline-widget { min-width: 300px; height: 700px; }
+.book__alt { padding: 12px 20px 16px; font-size: .9rem; color: var(--mute-dk); border-top: 1px solid var(--paper-line); }
+@media (max-width: 620px) { .calendly-inline-widget { height: 1000px; } }
+
 /* learn */
 .learn { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .learn h2 { margin-bottom: 16px; }
@@ -196,7 +202,7 @@ details p { color: var(--mute); padding: 0 0 18px; }
 
 /* footer */
 .footer { background: var(--deep); color: var(--mute); padding: 48px 0 32px; font-size: .95rem; border-top: 1px solid var(--line); }
-.footer__in { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 28px; }
+.footer__in { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; }
 .footer .brand { margin-bottom: 12px; }
 .footer p + p { margin-top: 6px; }
 .footer h3 { color: var(--text); font-size: 1rem; margin-bottom: 10px; }
