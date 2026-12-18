@@ -46,7 +46,7 @@
         })
         .catch(function () {
           status.className = 'form__status err';
-          status.textContent = 'Sorry, that did not send. Please email wasifshehzad063@gmail.com instead.';
+          status.textContent = 'Sorry, that did not send. Please try again in a moment.';
         })
         .finally(function () { btn.disabled = false; });
     });
