@@ -173,6 +173,7 @@ p { margin: 0; }
 .fam__sw::after { content: ""; position: absolute; right: 0; bottom: 0; width: 50%; height: 50%; background: var(--ember-lt); border-top-left-radius: 8px; }
 .fam--dm .fam__sw { background: #141210; border: 1px solid #3A332D; }
 .fam--ql .fam__sw { background: #0B1B33; border: 1px solid #253A60; }
+.fam--mv .fam__sw { background: #162033; border: 1px solid #26334D; }
 
 /* video */
 .video { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
