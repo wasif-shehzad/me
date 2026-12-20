@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stop Typing Invoices: Free n8n Workflow Kit | Wasif Shehzad</title>
+<meta name="description" content="Free n8n workflow kit: read PDF invoices from Gmail and put supplier, invoice number, date, total and VAT into a Google Sheet. Setup in about 5 minutes.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wasif-shehzad.github.io/me/stop-typing-invoices/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-20QKBR50FF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-20QKBR50FF");</script>
+<meta name="theme-color" content="#0E1524">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wasif Shehzad">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://wasif-shehzad.github.io/me/stop-typing-invoices/">
+<meta property="og:title" content="Stop Typing Invoices: free n8n workflow kit">
+<meta property="og:description" content="PDF invoices from Gmail into a Google Sheet, automatically. Two workflows, setup guide, sheet headers and sample invoices.">
+<meta property="og:image" content="https://wasif-shehzad.github.io/me/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.kit-hero { padding: clamp(48px, 7vw, 88px) 0; }
+.kit-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.kit-hero h1 { margin-bottom: 20px; }
+.dl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 28px; }
+.dl small { color: var(--mute); }
+.flowcard { background: #0B1322; border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 8px; }
+.flowcard p { color: var(--mute); font-size: .85rem; }
+.flowcard ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+.flowcard li { counter-increment: s; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, .03); font-weight: 600; }
+.flowcard li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ember); color: #fff; font: 700 .95rem "Space Grotesk", sans-serif; }
+.flowcard li span { display: block; font-weight: 400; color: var(--mute); font-size: .85rem; }
+.files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.file { background: var(--paper-2); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 20px 22px; display: grid; gap: 6px; }
+.file code { font: 600 .92rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ember); overflow-wrap: anywhere; }
+.file p { color: var(--mute-dk); font-size: .96rem; }
+.need { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+.need ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; color: #C9D3E3; }
+.need b { color: var(--text); }
+@media (max-width: 920px) { .kit-hero .wrap, .need { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .files { grid-template-columns: minmax(0, 1fr); } .dl .btn { width: 100%; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Stop Typing Invoices: free n8n workflow kit",
+  "description": "n8n workflows that read PDF invoices from Gmail and add supplier, invoice number, date, total, VAT and currency to a Google Sheet.",
+  "url": "https://wasif-shehzad.github.io/me/stop-typing-invoices/",
+  "programmingLanguage": "n8n workflow JSON",
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Wasif Shehzad", "url": "https://wasif-shehzad.github.io/me/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="../" aria-label="Wasif Shehzad, home"><span class="brand__mark" aria-hidden="true">W</span>Wasif Shehzad</a>
+    <a class="btn btn--p btn--sm" href="../#audit">Book a free audit</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero kit-hero">
+    <div class="wrap">
+      <div>
+        <p class="pill"><span class="pill__dot" aria-hidden="true"></span>Free n8n workflow kit</p>
+        <h1>Stop typing invoices.</h1>
+        <p class="lead">This kit reads the PDF invoices that land in your Gmail and puts the supplier, invoice number, date, total, VAT and currency into a Google Sheet. You stop typing and only review.</p>
+        <div class="dl">
+          <a class="btn btn--p" href="../downloads/stop-typing-invoices-kit.zip" download>Download the free kit (.zip)</a>
+          <small>17 KB · 2 workflows, setup guide, sheet headers, 5 sample invoices</small>
+        </div>
+        <p class="slots">Goes with the YouTube video <a href="https://www.youtube.com/@wasifshehzad1987" target="_blank" rel="noopener">"Stop Typing Invoices"</a>. Setup takes about 5 minutes.</p>
+      </div>
+      <div class="flowcard" aria-label="The workflow">
+        <p>The workflow in n8n</p>
+        <ol>
+          <li><div>Gmail Trigger<span>New email with a PDF and "invoice" in it</span></div></li>
+          <li><div>Extract PDF Text<span>Reads the text from the attachment</span></div></li>
+          <li><div>Parse Invoice Fields<span>AI picks out only what's printed on the invoice</span></div></li>
+          <li><div>Add Row to Sheet<span>One row per invoice in your Google Sheet</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper">
+    <div class="wrap">
+      <div class="head"><h2>What's in the kit</h2></div>
+      <div class="files">
+        <div class="file"><code>workflows/invoice-to-sheet.json</code><p>The workflow from the video. One invoice PDF per email.</p></div>
+        <div class="file"><code>workflows/invoice-to-sheet-multi-pdf.json</code><p>For emails with several PDFs attached: one row per PDF, plus a File column.</p></div>
+        <div class="file"><code>SETUP.md</code><p>Step-by-step setup: import, make the sheet, connect accounts, test, go live.</p></div>
+        <div class="file"><code>sheet-headers/</code><p>The header row for your Google Sheet, ready to import.</p></div>
+        <div class="file"><code>sample-invoices/</code><p>Five made-up UK invoices to test with.</p></div>
+        <div class="file"><code>README.md</code><p>What it does, what it needs, and its limits.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap need">
+      <div>
+        <h2>What you need</h2>
+        <ul>
+          <li>An n8n account. The free trial is enough to start.</li>
+          <li>A Gmail account and a Google Sheet.</li>
+          <li>An OpenAI connection: n8n's free credits or your own API key.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Good to know</h2>
+        <ul>
+          <li><b>Text PDFs only.</b> For scans or phone photos, follow the note in the workflow to add an AI vision step.</li>
+          <li><b>It doesn't guess.</b> Missing fields are left blank. Check each row before you use it.</li>
+          <li><b>Your data stays in your accounts.</b> Gmail, your n8n, your OpenAI connection, your sheet. Nothing else.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ember">
+    <div class="wrap final">
+      <h2>Want it to go straight into your accounts software?</h2>
+      <p>A review screen with the PDF beside what the AI read, and one click into Xero, QuickBooks, Sage and more. Start with a free process audit.</p>
+      <a class="btn btn--light" href="../#audit">Book a free audit</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <a class="brand" href="../"><span class="brand__mark" aria-hidden="true">W</span>Wasif Shehzad</a>
+      <p>AI automation for small and mid-sized businesses. London, UK.</p>
+      <ul class="social social--foot" aria-label="Follow Wasif">
+  <li><a href="https://www.youtube.com/@wasifshehzad1987" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="var(--ic-bg)"/></svg></a></li>
+  <li><a href="https://www.linkedin.com/in/wasif-shehzad-2b29b798/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="currentColor"/><rect x="5.5" y="9.5" width="3" height="9" fill="var(--ic-bg)"/><circle cx="7" cy="6.5" r="1.8" fill="var(--ic-bg)"/><path d="M11 9.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.4 0 3.1 1.5 3.1 3.9v5.3h-3v-4.7c0-1.1-.3-1.9-1.4-1.9s-1.6.8-1.6 1.9v4.7h-3z" fill="var(--ic-bg)"/></svg></a></li>
+  <li><a href="https://www.facebook.com/Wasif.shehzad/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.3 21.9v-7.1h2.4l.4-2.8h-2.8v-1.8c0-.8.3-1.4 1.4-1.4h1.5V6.3c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6V12H8.2v2.8h2.4v7.1z" fill="var(--ic-bg)"/></svg></a></li>
+  <li><a href="https://www.instagram.com/wasif_shehzad/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a></li>
+  <li><a href="https://www.tiktok.com/@wasifshehzad" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2h3c.2 1.9 1.6 3.4 3.5 3.6v3.1c-1.3 0-2.5-.4-3.5-1v6.6a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.9 2.6z" fill="currentColor"/></svg></a></li>
+</ul>
+    </div>
+    <div>
+      <h3>My companies</h3>
+      <ul class="links">
+        <li><a href="https://dmechs.com/" target="_blank" rel="noopener">DMechs</a></li>
+        <li><a href="https://qwiklead.co.uk/" target="_blank" rel="noopener">QwikLead</a></li>
+        <li><a href="https://mvping.com/" target="_blank" rel="noopener">MVPing</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap legal">© <span id="year">2026</span> Wasif Shehzad</p>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

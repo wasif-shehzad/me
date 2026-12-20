@@ -210,6 +210,11 @@ details p { color: var(--mute); padding: 0 0 18px; }
 .footer a:not(.brand) { color: var(--text); }
 .legal { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .85rem; }
 
+/* free kit link */
+.freekit { display: grid; gap: 2px; margin-top: 22px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); border-left: 4px solid var(--spark); text-decoration: none; color: var(--mute) !important; font-size: .95rem; transition: border-color .15s; }
+.freekit b { color: var(--text); font-family: "Space Grotesk", Inter, sans-serif; font-size: 1.05rem; }
+.freekit:hover { border-color: var(--ember-lt); border-left-color: var(--spark); }
+
 /* social icons */
 .social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; --ic-bg: var(--ink); }
 .social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); color: var(--text) !important; transition: color .15s, border-color .15s, transform .15s; }
